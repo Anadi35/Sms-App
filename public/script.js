@@ -9,11 +9,12 @@ document.getElementById('smsForm').addEventListener('submit', async function (e)
   status.classList.add('text-yellow-400');
 
   try {
-    const res = await fetch('/send-sms', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone, message })
-    });
+    const res = await fetch('/api/send-sms', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ to: '+91xxxxxxxxxx', body: 'Hello from Vercel!' })
+});
+
 
     const data = await res.json();
 
