@@ -1,9 +1,5 @@
-// server.js
-const app = require('./App');
+// api/index.js
+const serverless = require('serverless-http');
+const app = require('../app');   // lowercase
 
-if (require.main === module) {
-  const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => {
-    console.log(`Server listening on port ${PORT}`);
-  });
-}
+module.exports = serverless(app);
